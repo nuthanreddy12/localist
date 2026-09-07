@@ -52,6 +52,14 @@
 - [x] Show a transparent planning progress state and final roadmap with transport segments, costs, walking, transfers, local road warnings, and source/freshness context.
 - [x] Validate the planner on desktop and mobile without exposing admin/data-management UI.
 
+## Reference template adaptation
+- [x] Inspect the provided salon landing-page reference and document its layout, typography, color, imagery, motion, and responsive patterns.
+- [x] Decide which reference patterns transfer to Localist and which must remain Localist-specific for trip planning and trust evidence.
+- [x] Redesign the Localist shell, homepage, planner entry, and supporting sections using the reference template’s visual language.
+- [x] Preserve the traveler-first Plan a Trip flow, Hyderabad data boundary, local evidence rails, and roadmap outputs.
+- [x] Validate the template-inspired redesign on desktop and mobile and save a new checkpoint.
+
+
 
 
 
