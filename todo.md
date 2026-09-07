@@ -59,6 +59,14 @@
 - [x] Preserve the traveler-first Plan a Trip flow, Hyderabad data boundary, local evidence rails, and roadmap outputs.
 - [x] Validate the template-inspired redesign on desktop and mobile and save a new checkpoint.
 
+## Uploaded template ZIP integration
+- [x] Inspect the uploaded ZIP contents, package metadata, routes, reusable components, assets, and design tokens before editing Localist.
+- [x] Compare the ZIP architecture with Localist’s React/Vite structure and document which pieces can be reused safely.
+- [x] Preserve Localist’s existing Field Notes tokens, Hyderabad data boundary, and traveler-first planner unless an architecture conflict makes a minimal change necessary.
+- [x] Integrate only the selected reusable template components/assets and adapt them to Localist content and interactions.
+- [x] Validate the integrated app, planner behavior, responsive layout, and preserved design-system behavior before saving a checkpoint.
+
+
 
 
 
