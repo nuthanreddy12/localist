@@ -25,4 +25,12 @@
 - [x] Build place detail views with local snapshot, provenance/source links, freshness warnings, nearby places, and request-local-check escalation when data is incomplete or stale.
 - [x] Add explicit treatment for `needs_verification`, `partially_verified`, `variable`, and missing fields instead of silently filling values.
 - [x] Validate the knowledge-base explorer and place details on desktop and mobile; only after acceptance may AI planner work resume.
+- [x] Keep official/government place records separate from the local/student contribution layer.
+- [x] Add verified Hyderabad student/local reports with contributor, information type, evidence, confidence, verification, and supporting-report fields.
+- [x] Show source conflicts when official/approximate data and local reports disagree, with each side labeled and dated.
+- [x] Add a user form to submit a new local recommendation or a correction for an existing place.
+- [x] Add submission review states: pending review, needs evidence, approved, and rejected; do not present user submissions as verified immediately.
+- [x] Add a contribution ledger/demo inspection surface showing report source, last updated, confidence, and verification status.
+- [x] Validate contribution submission, conflict display, and source separation on desktop and mobile without enabling the AI planner.
+
 
