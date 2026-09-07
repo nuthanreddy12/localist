@@ -15,3 +15,14 @@
 - [x] Make AI planner recommendations visibly derive from local contributions and explain why each place was selected.
 - [x] Add local information conflict handling, stale-information warnings, source inspection, and Ask a Local Now / Request Local Check escalation states.
 - [x] Validate login, role switching, traveler dashboard, recommendation transparency, and trust-state interactions before the next checkpoint.
+
+## Milestone 1 — Hyderabad knowledge base only
+- [x] Freeze AI planner work until the Hyderabad knowledge base and UI are accepted.
+- [x] Convert the provided Hyderabad city and place records into a typed frontend knowledge-base module without inventing missing facts.
+- [x] Add city-level metadata: languages, tourism categories, transport modes, and dataset freshness.
+- [x] Add a searchable/filterable Hyderabad knowledge-base explorer with categories, areas, crowd, access, confidence, and verification status.
+- [x] Show place cards with source-aware fields: timings, cost status, visit duration, access, confidence, last verified, and local tips.
+- [x] Build place detail views with local snapshot, provenance/source links, freshness warnings, nearby places, and request-local-check escalation when data is incomplete or stale.
+- [x] Add explicit treatment for `needs_verification`, `partially_verified`, `variable`, and missing fields instead of silently filling values.
+- [x] Validate the knowledge-base explorer and place details on desktop and mobile; only after acceptance may AI planner work resume.
+
