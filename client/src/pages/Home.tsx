@@ -1,25 +1,99 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { useState } from "react";
+import { ArrowUpRight, BadgeCheck, Bell, Bike, Check, ChevronRight, CircleDollarSign, Compass, Crosshair, FileCheck2, Flag, HeartHandshake, MapPin, MessageCircle, Navigation, Radio, ShieldCheck, Sparkles, Star, Timer, UserRound, Users, Zap } from "lucide-react";
+import { toast } from "sonner";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const services = [
+  { icon: MessageCircle, eyebrow: "THE NORMAL WAY", title: "Ask a local", description: "Private, thoughtful context from someone who knows the street—not just the search result.", price: "₹20 base", accent: "bg-[#e7ece6]", tag: "Best for planning" },
+  { icon: Radio, eyebrow: "THE NOW WAY", title: "Get a live signal", description: "Broadcast a time-sensitive question to nearby guides and hear what is true right now.", price: "₹50 base", accent: "bg-[#f7e5c4]", tag: "4 guides online" },
+  { icon: Bike, eyebrow: "THE LEG WORK", title: "Send a local", description: "Need a video check, station lookup, or quick errand? Put a pair of local feet on it.", price: "₹100+", accent: "bg-[#dce9e8]", tag: "Price booster" },
+];
+
+const signals = [
+  { place: "Hawa Mahal lane", text: "Entry queue is moving faster via the east gate", time: "2 min ago", sources: 3, tone: "teal" },
+  { place: "Bapu Bazaar", text: "Cash still preferred at most smaller stalls", time: "11 min ago", sources: 5, tone: "amber" },
+  { place: "Jantar Mantar", text: "Best shadow line for photos is open until 4:30", time: "18 min ago", sources: 2, tone: "teal" },
+];
+
+function SignalDot({ tone = "teal" }: { tone?: "teal" | "amber" }) {
+  return <span className={`inline-block h-2 w-2 rounded-full ${tone === "amber" ? "bg-[#e9a23b]" : "bg-[#4b9b8d]"}`} />;
+}
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [mode, setMode] = useState("Explore");
+  const [arrival, setArrival] = useState("Curious");
+  const [showGuidePanel, setShowGuidePanel] = useState(false);
+
+  const notify = (message: string) => toast(message);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="paper-grain min-h-screen overflow-hidden bg-[#f5f0e8]">
+      <header className="relative z-20 border-b border-[#ded8cc] bg-[#f5f0e8]/90 backdrop-blur-xl">
+        <div className="container flex h-[76px] items-center justify-between gap-6">
+          <a href="#top" className="flex items-center gap-3" aria-label="Localist home">
+            <span className="grid h-10 w-10 place-items-center rounded-[13px] bg-[#1d2522] text-[#e9a23b] shadow-ink"><Compass size={22} strokeWidth={2.2} /></span>
+            <span><span className="font-display text-[25px] font-semibold tracking-[-.04em]">localist</span><span className="ml-2 hidden text-[10px] font-bold uppercase tracking-[.2em] text-[#7b817c] sm:inline">field guide / 01</span></span>
+          </a>
+          <nav className="hidden items-center gap-7 text-[13px] font-semibold text-[#626963] md:flex">
+            <a className="transition-colors hover:text-[#1d2522]" href="#signals">Live signals</a>
+            <a className="transition-colors hover:text-[#1d2522]" href="#services">How it works</a>
+            <a className="transition-colors hover:text-[#1d2522]" href="#trust">Trust layer</a>
+          </nav>
+          <button onClick={() => setShowGuidePanel(true)} className="group flex items-center gap-2 rounded-full border border-[#cfc8bb] bg-[#fbf9f4] px-4 py-2.5 text-[12px] font-bold text-[#1d2522] transition-all hover:-translate-y-0.5 hover:border-[#1d2522] active:scale-[.97]">
+            <UserRound size={15} /> I’m a local <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="relative border-b border-[#ded8cc] pb-10 pt-10 md:pb-16 md:pt-16">
+          <div className="container grid items-end gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+            <div className="animate-float-in max-w-[700px]">
+              <div className="mb-6 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[.22em] text-[#8b785d]"><span className="signal-pulse inline-block h-2.5 w-2.5 rounded-full bg-[#e9a23b]" /> Jaipur / live field notes <span className="stamp text-[8px] text-[#8b785d]">seen on the ground</span></div>
+              <h1 className="font-display text-[clamp(3.4rem,7vw,7.1rem)] font-medium leading-[.88] tracking-[-.065em] text-[#1d2522]">Go further<br /><em className="text-[#c47c20]">with someone</em><br />who’s there.</h1>
+              <p className="mt-8 max-w-[540px] text-[17px] leading-7 text-[#606863]">Localist connects you to verified students and native residents for the questions, checks, and small acts of help that make a place feel legible.</p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <button onClick={() => document.getElementById("signals")?.scrollIntoView({ behavior: "smooth" })} className="group flex items-center gap-3 rounded-full bg-[#1d2522] px-5 py-3.5 text-sm font-bold text-[#fffaf1] shadow-ink transition-all hover:-translate-y-1 active:scale-[.97]">Read the live board <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></button>
+                <button onClick={() => notify("Trip designer is opening soon — save this route for later.")} className="flex items-center gap-2 rounded-full border border-[#cfc8bb] px-5 py-3.5 text-sm font-bold text-[#1d2522] transition-all hover:border-[#1d2522] active:scale-[.97]"><Sparkles size={16} className="text-[#c47c20]" /> Build my day</button>
+              </div>
+            </div>
+
+            <div className="animate-float-in animate-float-in-delay-2 relative min-h-[410px] overflow-hidden rounded-[28px] bg-[#284746] p-5 text-[#fffaf1] shadow-ink md:min-h-[500px]">
+              <div className="absolute inset-0 opacity-70" style={{ backgroundImage: "radial-gradient(circle at 65% 20%, rgba(233,162,59,.45), transparent 28%), radial-gradient(circle at 20% 80%, rgba(100,176,161,.35), transparent 32%), linear-gradient(135deg, rgba(15,26,24,.35), rgba(40,71,70,.95))" }} />
+              <div className="absolute -right-16 top-12 h-64 w-64 rounded-full border border-[#a9cec5]/30" /><div className="absolute -right-1 top-24 h-52 w-52 rounded-full border border-[#a9cec5]/25" /><div className="absolute -right-[-38px] top-36 h-36 w-36 rounded-full border border-[#a9cec5]/20" />
+              <div className="relative flex h-full flex-col justify-between">
+                <div className="flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#b7d5cc]">Your arrival pulse</p><p className="mt-2 font-display text-3xl leading-none">What do you need<br />from the city?</p></div><span className="rounded-full border border-[#bad8d0]/25 bg-[#ffffff]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.15em] text-[#d8ece6]">03:42 pm IST</span></div>
+                <div className="space-y-3">
+                  {["Curious — show me the edges", "Calm — keep it simple", "Now — I need a live answer"].map((item) => <button key={item} onClick={() => setArrival(item.split(" ")[0])} className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm transition-all ${arrival === item.split(" ")[0] ? "border-[#e9a23b] bg-[#e9a23b] text-[#1d2522]" : "border-[#bad8d0]/25 bg-[#ffffff]/10 text-[#f2f8f3] hover:bg-[#ffffff]/15"}`}><span>{item}</span>{arrival === item.split(" ")[0] ? <Check size={17} /> : <ChevronRight size={17} className="opacity-60" />}</button>)}
+                </div>
+                <div className="mt-5 flex items-center gap-3 border-t border-[#bad8d0]/20 pt-4 text-xs text-[#c7dfd8]"><Navigation size={15} /><span>Signals are weighted by freshness, proximity, and source count.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="signals" className="map-lines relative bg-[#1d2522] py-14 text-[#fffaf1] md:py-20">
+          <div className="container grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+            <div><p className="route-mark mb-5 text-[11px] font-bold uppercase tracking-[.22em] text-[#e9a23b]">01 / Dynamic truth</p><h2 className="font-display text-5xl leading-[.95] tracking-[-.055em] md:text-6xl">The city,<br /><span className="text-[#a9cec5]">as it changes.</span></h2><p className="mt-6 max-w-sm text-[15px] leading-7 text-[#aeb8b0]">Not a listicle. A living layer of small, useful truths from people close enough to check.</p><div className="mt-8 flex items-center gap-3 text-xs text-[#aeb8b0]"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#e9a23b] text-[#1d2522]"><Crosshair size={16} /></span><span><b className="text-[#fffaf1]">12 localists</b> are active nearby</span></div></div>
+            <div className="overflow-hidden rounded-[24px] border border-[#ffffff]/10 bg-[#24312d]" >
+              <div className="flex items-center justify-between border-b border-[#ffffff]/10 px-5 py-4"><div className="flex gap-1 rounded-full bg-[#14201d] p-1">{["Explore", "Now", "Errands"].map(item => <button key={item} onClick={() => setMode(item)} className={`rounded-full px-4 py-2 text-xs font-bold transition-colors ${mode === item ? "bg-[#e9a23b] text-[#1d2522]" : "text-[#b3c5bc] hover:text-[#fffaf1]"}`}>{item}</button>)}</div><div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#a9cec5]"><span className="h-2 w-2 rounded-full bg-[#4b9b8d]" /> Live</div></div>
+              <div className="divide-y divide-[#ffffff]/10">{signals.map((signal, index) => <div key={signal.place} className="group grid gap-4 px-5 py-5 transition-colors hover:bg-[#ffffff]/[.04] sm:grid-cols-[1fr_auto]"><div><div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#a9cec5]"><MapPin size={13} /> {signal.place}</div><p className="max-w-lg text-[15px] font-medium leading-6 text-[#f4f6ef]">{mode === "Now" && index === 0 ? "Three localists are online to answer your question now." : signal.text}</p><div className="mt-3 flex items-center gap-4 text-[11px] text-[#93a49c]"><span className="flex items-center gap-1.5"><SignalDot tone={signal.tone as "teal" | "amber"} /> {signal.time}</span><span className="flex items-center gap-1.5"><Users size={13} /> {signal.sources} local sources</span></div></div><button onClick={() => notify(`Opening the ${signal.place} confidence trail.`)} className="self-center rounded-full border border-[#ffffff]/15 px-3 py-2 text-xs font-bold text-[#d3e3da] opacity-0 transition-all group-hover:opacity-100 hover:border-[#e9a23b] hover:text-[#e9a23b]">See trail <ArrowUpRight size={13} className="ml-1 inline" /></button></div>)}</div>
+              <div className="flex items-center justify-between border-t border-[#ffffff]/10 px-5 py-4 text-[11px] text-[#91a59b]"><span>Last refresh: 38 seconds ago</span><button onClick={() => notify("The board is already showing the freshest signals.")} className="font-bold text-[#e9a23b]">Refresh board <Zap size={13} className="ml-1 inline" /></button></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="notebook-rule border-b border-[#ded8cc] py-16 md:py-24">
+          <div className="container"><div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="mb-4 text-[11px] font-bold uppercase tracking-[.22em] text-[#8b785d]">02 / Pick your layer</p><h2 className="font-display max-w-xl text-5xl leading-[.95] tracking-[-.05em] md:text-6xl">Small asks.<br /><span className="text-[#c47c20]">Real people.</span></h2></div><p className="max-w-xs text-[14px] leading-6 text-[#6e746e]">Every request starts with a clear price, a human action, and a money-back promise when the signal misses.</p></div><div className="grid gap-4 md:grid-cols-3">{services.map((service, i) => <button key={service.title} onClick={() => notify(`${service.title} selected — request flow coming next.`)} className={`dispatch-card group relative overflow-hidden rounded-[22px] ${service.accent} p-6 text-left transition-all hover:-translate-y-1 hover:shadow-field`}><div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fbf9f4]/75 text-[#1d2522]"><service.icon size={21} /></span><ArrowUpRight size={19} className="text-[#6e746e] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div><p className="mt-10 text-[10px] font-bold uppercase tracking-[.18em] text-[#7c847d]">{service.eyebrow}</p><h3 className="mt-2 font-display text-3xl tracking-[-.04em]">{service.title}</h3><p className="mt-3 min-h-[72px] text-[14px] leading-6 text-[#5f6862]">{service.description}</p><div className="mt-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#66736c]"><SignalDot tone={i === 1 ? "amber" : "teal"} /> {i === 0 ? "1 localist ready to answer" : i === 1 ? "4 localists within 2 km" : "manual quote after acceptance"}</div><div className="mt-6 flex items-center justify-between border-t border-[#1d2522]/10 pt-4"><span className="text-sm font-bold">{service.price}</span><span className="rounded-full bg-[#fbf9f4]/65 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#5f6862]">{service.tag}</span></div></button>)}</div></div>
+        </section>
+
+        <section id="trust" className="map-lines relative overflow-hidden bg-[#e7ece6] py-16 md:py-24"><div className="absolute right-[-6rem] top-10 h-80 w-80 rounded-full border border-[#4b9b8d]/15" /><div className="container grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center"><div><p className="mb-4 text-[11px] font-bold uppercase tracking-[.22em] text-[#588579]">03 / Confidence trail</p><h2 className="font-display max-w-lg text-5xl leading-[.95] tracking-[-.05em] md:text-6xl">Trust is not<br /><span className="text-[#397c70]">a sticker.</span></h2><p className="mt-6 max-w-md text-[15px] leading-7 text-[#59645e]">Localist shows the work behind a recommendation. Freshness, source count, ID checks, and the reason a business earned its badge.</p><button onClick={() => notify("Trust layer explainer queued.")} className="mt-8 flex items-center gap-2 text-sm font-bold text-[#1d2522] underline decoration-[#e9a23b] decoration-2 underline-offset-4">How verification works <ArrowUpRight size={15} /></button></div><div className="relative rounded-[24px] bg-[#fbf9f4] p-6 shadow-field md:p-8"><div className="flex items-center justify-between border-b border-[#ded8cc] pb-5"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#dce9e8] text-[#397c70]"><BadgeCheck size={20} /></span><div><p className="text-sm font-bold">Student Verified</p><p className="text-[11px] text-[#7b837d]">Raju’s Chai House · 2.4 km</p></div></div><span className="rounded-full bg-[#e7ece6] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#397c70]">Active badge</span></div><div className="relative ml-5 mt-7 space-y-7 border-l border-dashed border-[#b8c9c1] pl-8">{[{icon: FileCheck2, title: "Business details checked", text: "License, location, and owner identity matched", time: "Yesterday"},{icon: UserRound, title: "Localist visited in person", text: "12-point checklist + 8 photo proofs uploaded", time: "Yesterday"},{icon: ShieldCheck, title: "Quality signal reviewed", text: "Report consistency checked before badge grant", time: "Today"}].map((step) => <div key={step.title} className="relative"><span className="absolute -left-[49px] grid h-9 w-9 place-items-center rounded-full border-4 border-[#fbf9f4] bg-[#dce9e8] text-[#397c70]"><step.icon size={15} /></span><div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold">{step.title}</p><p className="mt-1 text-[12px] leading-5 text-[#747b76]">{step.text}</p></div><span className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[.12em] text-[#9aa39d]">{step.time}</span></div></div>)}</div><div className="mt-8 flex items-center gap-2 rounded-xl bg-[#f1f3ee] px-4 py-3 text-[11px] font-medium text-[#67726c]"><HeartHandshake size={15} className="text-[#e9a23b]" /> If the signal is wrong, your fee comes back. No awkward chasing.</div></div></div></section>
+
+        <section className="bg-[#f5f0e8] py-16 md:py-20"><div className="container"><div className="flex flex-col justify-between gap-8 border-b border-[#ded8cc] pb-10 md:flex-row md:items-end"><div><p className="route-mark mb-4 text-[11px] font-bold uppercase tracking-[.22em] text-[#8b785d]">04 / For the people who know</p><h2 className="font-display max-w-2xl text-5xl leading-[.95] tracking-[-.05em] md:text-6xl">Your local knowledge<br /><span className="text-[#c47c20]">has a market.</span></h2></div><button onClick={() => setShowGuidePanel(true)} className="flex w-fit items-center gap-2 rounded-full bg-[#e9a23b] px-5 py-3.5 text-sm font-bold text-[#1d2522] transition-all hover:-translate-y-1 active:scale-[.97]">See the guide view <ArrowUpRight size={16} /></button></div><div className="mt-10 grid gap-4 md:grid-cols-3"><div className="rounded-[22px] bg-[#1d2522] p-6 text-[#fffaf1] md:col-span-2"><div className="flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#a9cec5]">Guide radar / Jaipur</p><h3 className="mt-3 font-display text-3xl tracking-[-.04em]">Two open requests<br />near you.</h3></div><div className="grid h-12 w-12 place-items-center rounded-full bg-[#e9a23b] text-[#1d2522]"><Radio size={21} /></div></div><div className="mt-10 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-[#ffffff]/[.07] p-4"><div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[.14em] text-[#a9cec5]"><span><Timer size={12} className="mr-1 inline" /> 8 min away</span><span>₹50</span></div><p className="mt-3 text-sm font-semibold">“Is the Amer Fort night entry worth it tonight?”</p></div><div className="rounded-2xl bg-[#ffffff]/[.07] p-4"><div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[.14em] text-[#a9cec5]"><span><Timer size={12} className="mr-1 inline" /> 14 min away</span><span>₹140</span></div><p className="mt-3 text-sm font-semibold">“Can someone check if my train platform changed?”</p></div></div></div><div className="rounded-[22px] border border-[#ded8cc] bg-[#fbf9f4] p-6"><CircleDollarSign size={22} className="text-[#c47c20]" /><p className="mt-7 text-[11px] font-bold uppercase tracking-[.16em] text-[#8b785d]">Earn on your terms</p><p className="mt-2 font-display text-3xl tracking-[-.04em]">₹20 → ₹100+</p><p className="mt-3 text-sm leading-6 text-[#6e746e]">Answer what you know. Run what you can. Build a reputation that travels with you.</p><button onClick={() => setShowGuidePanel(true)} className="mt-7 text-sm font-bold text-[#1d2522] underline decoration-[#e9a23b] decoration-2 underline-offset-4">Join the localist network <ArrowUpRight size={14} className="ml-1 inline" /></button></div></div></div></section>
       </main>
+
+      <footer className="border-t border-[#ded8cc] bg-[#f5f0e8] py-8"><div className="container flex flex-col justify-between gap-4 text-[11px] font-medium text-[#7b817b] sm:flex-row"><p>© 2026 Localist / a better way to arrive.</p><div className="flex gap-5"><a href="#trust" className="hover:text-[#1d2522]">Trust & safety</a><a href="#services" className="hover:text-[#1d2522]">For businesses</a><a href="#top" className="hover:text-[#1d2522]">Back to top ↑</a></div></div></footer>
+
+      {showGuidePanel && <div className="fixed inset-0 z-50 grid place-items-center bg-[#1d2522]/50 p-4 backdrop-blur-sm" onClick={() => setShowGuidePanel(false)}><div className="w-full max-w-md rounded-[26px] bg-[#fbf9f4] p-6 shadow-ink" onClick={e => e.stopPropagation()}><div className="flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b785d]">Localist network</p><h3 className="mt-2 font-display text-4xl tracking-[-.05em]">Bring the place<br />to life.</h3></div><button onClick={() => setShowGuidePanel(false)} className="grid h-9 w-9 place-items-center rounded-full bg-[#e7ece6] text-[#1d2522]">×</button></div><p className="mt-5 text-sm leading-6 text-[#67706a]">The guide dashboard is a working prototype surface: accept nearby questions, submit an errand, or earn a Student Verified audit fee.</p><div className="mt-6 grid gap-3">{[["Available now", "3 nearby requests", Radio], ["This week", "₹1,240 earned", CircleDollarSign], ["Your trust score", "4.9 / 5.0", Star]].map(([label, value, Icon]) => <div key={label as string} className="flex items-center justify-between rounded-2xl border border-[#ded8cc] p-4"><span className="flex items-center gap-3 text-sm font-bold"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e7ece6] text-[#397c70]"><Icon size={17} /></span>{label as string}</span><span className="text-sm font-bold text-[#6e746e]">{value as string}</span></div>)}</div><button onClick={() => { setShowGuidePanel(false); notify("Guide application saved — we’ll show you the first request when Localist launches."); }} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1d2522] py-3.5 text-sm font-bold text-[#fffaf1] active:scale-[.98]">Save my interest <ArrowUpRight size={16} /></button></div></div>}
     </div>
   );
 }
