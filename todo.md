@@ -41,5 +41,17 @@
 - [x] Add a non-functional `generateTripPlan(preferences, cityKnowledge)` placeholder for future work without enabling the AI planner.
 - [x] Validate no admin/data-management option is visible and that Explore Hyderabad remains the default traveler experience.
 
+## Traveler-first trip planner
+- [x] Remove Explore Hyderabad as a primary traveler navigation item; make Plan My Trip the main traveler CTA.
+- [x] Build a multi-step planner: destination, dates, travelers, budget, transport, preferences, food, accommodation, review, and generate.
+- [x] Calculate trip duration from start/end dates and make traveler counts affect budget totals.
+- [x] Add transport choices for private car, bike, bus, train, metro, cab, flight, and mixed transport.
+- [x] Show private-vehicle fields only for car/bike/SUV selections and calculate fuel, tolls, parking, and road transport totals dynamically.
+- [x] Show public-transport preferences instead of vehicle fields for bus/train/metro/mixed selections.
+- [x] Generate a frontend-only Hyderabad itinerary from internal place, route, transport, and local-report data with explicit unknown/verification fallbacks.
+- [x] Show a transparent planning progress state and final roadmap with transport segments, costs, walking, transfers, local road warnings, and source/freshness context.
+- [x] Validate the planner on desktop and mobile without exposing admin/data-management UI.
+
+
 
 
