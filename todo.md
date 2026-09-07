@@ -33,4 +33,13 @@
 - [x] Add a contribution ledger/demo inspection surface showing report source, last updated, confidence, and verification status.
 - [x] Validate contribution submission, conflict display, and source separation on desktop and mobile without enabling the AI planner.
 
+## Frontend-only correction
+- [x] Keep Hyderabad records internal to frontend source modules; expose them only through traveler-facing screens.
+- [x] Remove visible admin, city-data, data-management, CMS, backend, and milestone-process language from the traveler UI.
+- [x] Rename the visible Hyderabad knowledge-base entry to Explore Hyderabad / traveler-facing language.
+- [x] Add `getHyderabadKnowledge()` as an internal frontend accessor without backend/API behavior.
+- [x] Add a non-functional `generateTripPlan(preferences, cityKnowledge)` placeholder for future work without enabling the AI planner.
+- [x] Validate no admin/data-management option is visible and that Explore Hyderabad remains the default traveler experience.
+
+
 
