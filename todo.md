@@ -73,6 +73,15 @@
 - [x] Fix minor issues found in the current UI, including anchor offset behavior, mobile sticky navigation, button semantics, image alt text, and planner/home transitions.
 - [x] Validate the typography and UI polish across desktop/mobile, typecheck, production build, and planner interactions.
 
+## Account switching reliability
+- [x] Trace role/auth localStorage keys, login state initialization, dashboard routing, shell nav, and logout behavior.
+- [x] Ensure only valid roles are restored from storage and stale/invalid role values recover to Traveler.
+- [x] Add an explicit role switcher that clears stale view state and routes to the selected role dashboard.
+- [x] Make logout clear auth and role state consistently and return to a clean traveler home state.
+- [x] Fix mobile and desktop account controls so switching works from either surface.
+- [x] Validate Traveler, Local Guide, Business Owner, switch, refresh, logout, and invalid-state flows.
+
+
 
 
 
