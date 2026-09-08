@@ -66,6 +66,14 @@
 - [x] Integrate only the selected reusable template components/assets and adapt them to Localist content and interactions.
 - [x] Validate the integrated app, planner behavior, responsive layout, and preserved design-system behavior before saving a checkpoint.
 
+## Typography and UI polish
+- [x] Audit the supplied HandwritingText component and choose a safe production integration path without making the app depend on an unreliable external runtime.
+- [x] Add a reference-inspired handwritten/italic accent treatment while preserving Fraunces/DM Sans and the existing Field Notes tokens.
+- [x] Apply the accent treatment selectively to Localist’s hero and key CTA copy without reducing readability or layout stability.
+- [x] Fix minor issues found in the current UI, including anchor offset behavior, mobile sticky navigation, button semantics, image alt text, and planner/home transitions.
+- [x] Validate the typography and UI polish across desktop/mobile, typecheck, production build, and planner interactions.
+
+
 
 
 
